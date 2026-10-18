@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-18T00:00:00.000Z",
+  "title": "Design System: 7PHANTOM",
+  "extensions": {
+    "colorMeta": {
+      "obsidian-ink": {
+        "role": "neutral",
+        "displayName": "Obsidian Ink",
+        "canonical": "#08090d",
+        "tonalRamp": ["#05060a", "#08090d", "#0b0d12", "#0e1117", "#12161e", "#171c26", "#1f2532", "#2a3140"]
+      },
+      "surface-ink": {
+        "role": "neutral",
+        "displayName": "Surface Ink",
+        "canonical": "#0e1117",
+        "tonalRamp": ["#07080b", "#0a0c11", "#0e1117", "#12161e", "#171c26", "#1f2532", "#2a3140", "#3a4150"]
+      },
+      "raised-ink": {
+        "role": "neutral",
+        "displayName": "Raised Ink",
+        "canonical": "#12161e",
+        "tonalRamp": ["#0b0d12", "#0e1117", "#12161e", "#171c26", "#1f2532", "#2a3140", "#3a4150", "#4b5563"]
+      },
+      "hairline-iron": {
+        "role": "neutral",
+        "displayName": "Hairline Iron",
+        "canonical": "#232833",
+        "tonalRamp": ["#12161e", "#171c26", "#1c222d", "#232833", "#2a3140", "#343c4c", "#414a5c", "#505a6e"]
+      },
+      "warm-ivory": {
+        "role": "neutral",
+        "displayName": "Warm Ivory",
+        "canonical": "#ece9e2",
+        "tonalRamp": ["#6b6962", "#8a877f", "#a7a39a", "#c4c0b7", "#d6d3cb", "#e2dfd8", "#ece9e2", "#f7f5f0"]
+      },
+      "muted-steel": {
+        "role": "neutral",
+        "displayName": "Muted Steel",
+        "canonical": "#9aa1ae",
+        "tonalRamp": ["#4b515c", "#5e6572", "#727a88", "#868e9c", "#9aa1ae", "#b3b9c4", "#cdd1d9", "#e6e8ed"]
+      },
+      "electric-violet": {
+        "role": "primary",
+        "displayName": "Electric Signal",
+        "canonical": "#8b5cf6",
+        "tonalRamp": ["#2e1a6b", "#4c2bb0", "#6d3fe0", "#8b5cf6", "#a78bfa", "#c4b5fd", "#ddd6fe", "#f3e8ff"]
+      },
+      "violet-soft": {
+        "role": "primary",
+        "displayName": "Soft Signal",
+        "canonical": "#c4b5fd",
+        "tonalRamp": ["#5b3fa8", "#7c5cc4", "#9a7ee0", "#b39af0", "#c4b5fd", "#d8c9ff", "#e9e0ff", "#f5f0ff"]
+      },
+      "settlement-cyan": {
+        "role": "secondary",
+        "displayName": "Settlement Cyan",
+        "canonical": "#22d3ee",
+        "tonalRamp": ["#0b4f5c", "#0e7490", "#0891b2", "#06b6d4", "#22d3ee", "#67e8f9", "#a5f3fc", "#ecfeff"]
+      },
+      "delivery-emerald": {
+        "role": "success",
+        "displayName": "Delivery Emerald",
+        "canonical": "#34d399",
+        "tonalRamp": ["#064e3b", "#047857", "#059669", "#10b981", "#34d399", "#6ee7b7", "#a7f3d0", "#d1fae5"]
+      },
+      "manual-amber": {
+        "role": "warning",
+        "displayName": "Manual Amber",
+        "canonical": "#f5c542",
+        "tonalRamp": ["#78350f", "#b45309", "#d97706", "#f59e0b", "#f5c542", "#fcd34d", "#fde68a", "#fef3c7"]
+      },
+      "hold-rose": {
+        "role": "danger",
+        "displayName": "Hold Rose",
+        "canonical": "#fb7185",
+        "tonalRamp": ["#881337", "#be123c", "#e11d48", "#f43f5e", "#fb7185", "#fda4af", "#fecdd3", "#ffe4e6"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline only; two solid lines, no gradient." },
+      "headline": { "displayName": "Headline", "purpose": "Section openers; no eyebrow label above them." },
+      "body": { "displayName": "Body", "purpose": "Reading copy and support text; cap near 65ch." },
+      "label": { "displayName": "Label", "purpose": "Functional metadata and tags; 11px floor." },
+      "button": { "displayName": "Button", "purpose": "Sentence-case action labels at 14px; never uppercase." },
+      "data": { "displayName": "Data", "purpose": "Prices, fees, balances, addresses, settlement tickers." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ledger-settle", "value": "520ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Fee ledger rows settle from a visible default; content never starts hidden." },
+      { "name": "stamp-land", "value": "420ms 560ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The SAVE 2% stamp lands once; it remains visible without motion." },
+      { "name": "state-shift", "value": "200ms ease-out", "purpose": "Hover, focus, and border transitions." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "2xl", "value": "1536px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action that moves the visitor into the store.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Browse the store<svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg></a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border:1px solid transparent;border-radius:10px;background:#8b5cf6;color:#08090d;font-family:Geist,system-ui,sans-serif;font-size:14px;font-weight:500;letter-spacing:normal;text-transform:none;text-decoration:none;transition:background .2s ease}.ds-btn-primary:hover{background:#a78bfa}.ds-btn-primary:focus-visible{outline:2px solid #c4b5fd;outline-offset:2px}.ds-btn-primary svg{width:16px;height:16px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action that never competes with the violet primary.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">Top up wallet<svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><rect x=\"2\" y=\"4\" width=\"12\" height=\"9\" rx=\"2\"/><path d=\"M2 7h12M5 10h2\"/></svg></a>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border:1px solid #232833;border-radius:10px;background:transparent;color:#ece9e2;font-family:Geist,system-ui,sans-serif;font-size:14px;font-weight:500;letter-spacing:normal;text-transform:none;text-decoration:none;transition:border-color .2s ease,background .2s ease}.ds-btn-outline:hover{border-color:#8b5cf6;background:#12161e}.ds-btn-outline:focus-visible{outline:2px solid #c4b5fd;outline-offset:2px}.ds-btn-outline svg{width:16px;height:16px;color:#22d3ee}"
+    },
+    {
+      "name": "Data Tag",
+      "kind": "chip",
+      "refersTo": "data-tag",
+      "description": "Status or settlement metadata; always 11px or larger.",
+      "html": "<span class=\"ds-tag\">Instant</span><span class=\"ds-tag ds-tag-cyan\">USDT</span>",
+      "css": ".ds-tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 8px;border:1px solid #232833;border-radius:8px;background:#0e1117;color:#9aa1ae;font-family:Geist,system-ui,sans-serif;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}.ds-tag-cyan{color:#22d3ee;border-color:rgba(34,211,238,.35)}.ds-tag-success{color:#34d399;border-color:rgba(52,211,153,.35)}.ds-tag-warning{color:#f5c542;border-color:rgba(245,197,66,.35)}.ds-tag-danger{color:#fb7185;border-color:rgba(251,113,133,.35)}"
+    },
+    {
+      "name": "Product Card",
+      "kind": "card",
+      "refersTo": "product-card",
+      "description": "A drop slab: artwork, title first, category under it, price in mono.",
+      "html": "<a class=\"ds-product\" href=\"#\"><span class=\"ds-product-media\"><span class=\"ds-product-initial\">VP</span></span><span class=\"ds-product-body\"><span class=\"ds-product-title\">Valorant 1,000 VP</span><span class=\"ds-product-meta\">In-Game Currency</span><span class=\"ds-product-foot\"><span class=\"ds-product-price\">$9.99</span><span class=\"ds-product-arrow\">&#8599;</span></span></span></a>",
+      "css": ".ds-product{display:flex;flex-direction:column;width:320px;overflow:hidden;border:1px solid #232833;border-radius:14px;background:#0e1117;color:#ece9e2;text-decoration:none;transition:border-color .2s ease}.ds-product:hover{border-color:rgba(139,92,246,.5)}.ds-product-media{display:grid;place-items:center;height:180px;background:linear-gradient(135deg,#ff4655,#6d28d9);border-bottom:1px solid #232833}.ds-product-initial{font-family:'Bricolage Grotesque',sans-serif;font-size:56px;font-weight:600;letter-spacing:-.03em;color:#fff}.ds-product-body{display:flex;flex-direction:column;gap:6px;padding:20px}.ds-product-title{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:500;line-height:1.2}.ds-product-meta{font-family:Geist,system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9aa1ae}.ds-product-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.ds-product-price{font-family:'Geist Mono',monospace;font-size:14px;font-variant-numeric:tabular-nums}.ds-product-arrow{display:grid;place-items:center;width:32px;height:32px;border:1px solid #232833;border-radius:8px;color:#9aa1ae}.ds-product:hover .ds-product-arrow{background:#8b5cf6;border-color:#8b5cf6;color:#08090d}"
+    },
+    {
+      "name": "Fee Ledger",
+      "kind": "custom",
+      "refersTo": "fee-ledger",
+      "description": "The signature receipt; the wallet row is the page's one solid violet field.",
+      "html": "<div class=\"ds-ledger\"><div class=\"ds-ledger-head\"><span>Fee ledger</span><span>20 min lock</span></div><div class=\"ds-ledger-row\"><span><strong>Direct purchase</strong><small>Crypto checkout</small></span><span class=\"ds-dots\"></span><span class=\"ds-amount\">$105.00<small>Fee +5.00%</small></span></div><div class=\"ds-ledger-row\"><span><strong>Wallet top-up</strong><small>Credits $100.00</small></span><span class=\"ds-dots\"></span><span class=\"ds-amount\">$103.00<small>Fee +3.00%</small></span></div><div class=\"ds-ledger-row ds-ledger-row--active\"><span><strong>Wallet checkout</strong><small>Balance debit</small></span><span class=\"ds-dots\"></span><span class=\"ds-amount\">$100.00<small>Fee 0.00%</small></span></div><div class=\"ds-ledger-foot\"><span><small>You save vs direct</small><strong>$2.00</strong></span><span class=\"ds-stamp\">Save 2%</span></div></div>",
+      "css": ".ds-ledger{width:440px;max-width:100%;overflow:hidden;border:1px solid #232833;border-radius:14px;background:#0e1117;color:#ece9e2;font-family:Geist,system-ui,sans-serif}.ds-ledger-head{display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #232833;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9aa1ae}.ds-ledger-row{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #232833}.ds-ledger-row strong{display:block;font-size:14px;font-weight:500}.ds-ledger-row small{display:block;margin-top:3px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9aa1ae}.ds-dots{height:1px;flex:1;border-bottom:1px dotted #232833}.ds-amount{text-align:right;font-family:'Geist Mono',monospace;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}.ds-ledger-row--active{background:#8b5cf6;color:#08090d}.ds-ledger-row--active small{color:#08090d}.ds-ledger-row--active .ds-dots{border-color:rgba(8,9,13,.4)}.ds-ledger-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:16px 20px}.ds-ledger-foot small{display:block;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9aa1ae}.ds-ledger-foot strong{display:block;margin-top:4px;font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:600;line-height:1}.ds-stamp{padding:4px 10px;border:1px solid #c4b5fd;color:#c4b5fd;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-4deg)}.ds-ledger-row--active strong,.ds-ledger-row--active .ds-amount{color:#08090d}"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Header search, quiet until focused.",
+      "html": "<label class=\"ds-search\"><svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.5\"/><path d=\"M10.5 10.5 14 14\"/></svg><input aria-label=\"Search products\" placeholder=\"Search drops...\"/></label>",
+      "css": ".ds-search{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid #232833;border-radius:10px;background:#0e1117;color:#ece9e2}.ds-search:focus-within{border-color:#8b5cf6;outline:2px solid rgba(139,92,246,.2);outline-offset:1px}.ds-search svg{width:14px;height:14px;color:#9aa1ae;flex:none}.ds-search input{width:190px;border:0;background:transparent;color:#ece9e2;font-family:Geist,system-ui,sans-serif;font-size:13px;outline:none}.ds-search input::placeholder{color:#9aa1ae}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Phantom Terminal",
+    "overview": "7PHANTOM is a private crypto dealing desk for games, not a storefront template. The interface sits in a dark room lit by one violet signal and a ledger of numbers that must be legible before anyone pays. Obsidian surfaces and warm ivory type carry the calm; hairline rules and dotted leaders carry the precision.\n\nThe page is built around two pieces of evidence: the fee ledger in the hero and the drop wall below it. The ledger states the entire business model in one receipt, and the product wall proves the inventory is real. Typography shifts from an editorial display voice to tabular data at exactly the moments money appears. Depth is declared with hairlines, not shadows, and violet is rationed to one large field per page.",
+    "keyCharacteristics": [
+      "Obsidian ink and warm ivory, never neutral gray-on-black.",
+      "Hairline structure, dotted leaders, and a receipt-like fee ledger.",
+      "One large electric-violet field per page; everything else is ink, border, or small control.",
+      "Bricolage Grotesque for display; Geist Sans for reading; Geist Mono for money and settlement data.",
+      "Flat surfaces with state-driven borders; no glass, no glow halos, no gradient text.",
+      "Every functional label is at least 11px; money is tabular and always paired with USD."
+    ],
+    "rules": [
+      {
+        "name": "The One Violet Field Rule",
+        "body": "A page may own exactly one large solid violet field. On the landing page it is the wallet checkout row in the fee ledger. Primary buttons and small tags do not count as fields; a second full-width violet panel does.",
+        "section": "colors"
+      },
+      {
+        "name": "The Settlement Rule",
+        "body": "Anything about the payment rail - rate lock, network, asset, invoice amount - speaks in settlement cyan or in tabular mono. It never borrows the primary button color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Quiet Display Rule",
+        "body": "Bricolage is a heading voice, not a body voice. Display text stays solid ivory or violet; gradient text is not part of this system.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Is Data Rule",
+        "body": "Geist Mono is reserved for money, fees, balances, addresses, and settlement tickers. Prose, navigation, and labels that are not measurements use Geist Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Brief-Pinned Face Rule",
+        "body": "Geist Sans and Geist Mono are retained from the product's technical brief. The detector's overused-font warning is accepted rather than swapping the product's established faces.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "If a new element needs more importance, it earns a border, a surface tone, or a scale change - never a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do show the fee breakdown before any payment action; direct 5%, top-up 3%, wallet 0%.",
+      "Do use tabular Geist Mono for every price, fee, balance, and settlement amount.",
+      "Do keep functional text at 11px or larger, including tags and footer links.",
+      "Do let one violet field own the page; use tint, border, or type for everything else.",
+      "Do label every status with a word as well as a color.",
+      "Do keep the two-line hero headline and the 7/5 first viewport on desktop.",
+      "Do use the shard mark and the clipped corner as the only recurring geometric signature."
+    ],
+    "donts": [
+      "Don't use gradient text; emphasis comes from scale, weight, and solid signal color.",
+      "Don't stack a second large solid violet panel on the same page.",
+      "Don't add eyebrow or kicker labels above section headings.",
+      "Don't use shadows, glow halos, glass, or decorative backdrop blur.",
+      "Don't use background grid wallpaper or repeating stripe textures.",
+      "Don't set functional labels below 11px or use mono for prose.",
+      "Don't use pill-shaped buttons or rounded-rectangle button stacks.",
+      "Don't imply live payments or real customers; mock data stays labeled as mock in the product record."
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "skills": {
+    "impeccable": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "computedHash": "63f7e3a201ee26bcd3f9910cd0d3fbe32b8142b531947b06f6d6ee156ea99cf0"
+    },
+    "prd-writer": {
+      "source": "chandrapratamalab/phantom-skill",
+      "sourceType": "github",
+      "skillPath": "skills/prd-writer/SKILL.md",
+      "computedHash": "e72e0190a7833006171adfe4e75e4b025c1d87b4575fe58e057b329d6713282a"
+    }
+  }
+}

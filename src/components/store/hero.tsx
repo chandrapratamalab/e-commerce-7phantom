@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Wallet } from "lucide-react";
 import { Container } from "@/components/layout/container";
+import { SevenMark } from "@/components/layout/seven-mark";
 import { FeeLedger } from "@/components/store/fee-ledger";
 import { buttonVariants } from "@/components/ui/button";
 import { CRYPTO_ASSETS } from "@/lib/constants";
@@ -13,16 +14,7 @@ interface HeroProps {
 export function Hero({ fees }: HeroProps) {
   return (
     <section className="relative overflow-hidden border-b border-border bg-background">
-      <svg
-        aria-hidden
-        viewBox="0 0 200 300"
-        className="pointer-events-none absolute -right-20 top-1/2 hidden h-[34rem] w-[24rem] -translate-y-1/2 text-foreground/[0.04] lg:block"
-      >
-        <path
-          d="M24 22H176L108 278H64L130 62H24V22Z"
-          fill="currentColor"
-        />
-      </svg>
+      <SevenMark className="absolute -right-20 top-1/2 hidden h-[34rem] w-[24rem] -translate-y-1/2 text-foreground/[0.04] lg:block" />
 
       <Container className="relative grid items-center gap-14 py-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16 lg:py-24">
         <div className="max-w-[640px]">
@@ -39,7 +31,7 @@ export function Hero({ fees }: HeroProps) {
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
-              href="#featured"
+              href="/products"
               className={buttonVariants({
                 size: "lg",
                 className: "h-11 gap-2 rounded-lg px-5 text-sm",

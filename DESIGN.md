@@ -245,6 +245,24 @@ The hero's receipt is the system's signature component. A hairline panel holds t
 
 The fee section repeats the model at page scale: three columns, large display percentages, tabular USD prices, and a soft violet tint on the wallet column. It never becomes a second solid violet field; the tint and the `Best value` tag carry the hierarchy.
 
+### Auth Screens
+
+The auth routes (`/login`, `/register`, `/auth/error`) are an Operate surface inside the same world. Desktop uses a 1080px split: a brand panel on the left and a hairline form panel on the right at a 14px radius. The brand panel repeats the "Enter the vault." statement, a membership ledger (wallet, delivery, orders/codes, settlement), and the geometric 7 mark; it is hidden below 1024px, where the form becomes the whole surface.
+
+The form panel uses 13px labels, 44px inputs, a full-width violet primary action, an outline Discord action, 12px legal copy, and a labelled demo-access section. Sent and error states place a small lucide icon inline with the heading rather than in an icon tile. The surface introduces no new colors, radii, or shadows.
+
+### Product Detail
+
+The product route is a two-column buy surface: a sticky 4:3 product plate with a three-cell delivery/compliance/pricing rail on the left, and the product statement plus a sticky buy panel on the right. Mobiles drop the stickiness and add a fixed bottom bar with the price and a "Choose options" anchor into the panel.
+
+The buy panel contains the two payment modes (direct crypto and wallet), quantity, coupon validation, a receipt-like breakdown, and the three-row fee comparison. Selected modes use a soft violet tint, never a second solid violet field. Coupon success uses emerald; invalid/expired/exhausted states use the inline danger text. A mock order replaces the controls with an order receipt and an explicit "no payment is taken" note. Service products replace quantity with "1 · Service"; sold-out products disable the controls and the CTA.
+
+### Catalog
+
+The catalog route is an Operate surface inside the same world: a breadcrumb, the "All drops." page statement, a 44px search field paired with a native sort select, and two hairline filter rows. Category pills carry counts for the current search and price context; price presets are Under $10, $10-$25, $25-$50, and $50+. Both rows scroll horizontally on mobile and wrap from tablet up. All filter state lives in the URL (`q`, `category`, `minPrice`, `maxPrice`, `sort`, `page`); active filters repeat as removable 28px chips with a "Clear all" link.
+
+The result count uses tabular mono; the grid is 1/2/3/4 columns. Active filter pills and the current page number may use the soft violet tint or solid violet control, never a second large violet field. The default "Most selling" sort marks the top two unfiltered positions with a small flame icon and the words "Best seller". Empty results keep the filters in place and offer a single reset action. The loading state is a grid skeleton, not a spinner.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -256,6 +274,8 @@ The fee section repeats the model at page scale: three columns, large display pe
 - **Do** label every status with a word as well as a color.
 - **Do** keep the two-line hero headline and the 7/5 first viewport on desktop.
 - **Do** use the shard mark and the clipped corner as the only recurring geometric signature.
+- **Do** label mock controls and values as demo: "Demo access", "Mock only", demo wallet balance.
+- **Do** keep the fee comparison visible before authentication so guests can read the price model.
 
 ### Don't:
 

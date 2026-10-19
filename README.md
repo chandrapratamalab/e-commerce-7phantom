@@ -2,7 +2,7 @@
 
 E-commerce produk digital gaming & jasa dengan pembayaran crypto (NOWPayments) dan sistem wallet. Spesifikasi produk/backend ada di [PRD-MASTER.md](./PRD-MASTER.md); spesifikasi frontend (halaman, komponen, dummy data) ada di [PRD-FRONTEND.md](./PRD-FRONTEND.md).
 
-> Status: **landing page implemented** — dark storefront, mock data layer, dan fee module sudah berjalan. Katalog, wallet, checkout, orders, dan admin belum diimplementasikan.
+> Status: **landing + auth + catalog + product detail implemented** - dark storefront, login/register mock flows, URL-driven catalog with search/category/price/sort, product buy panel, mock data layer, dan fee module sudah berjalan. Wallet, checkout, orders, admin, serta legal pages belum diimplementasikan.
 
 ## Tech Stack
 
@@ -64,8 +64,10 @@ npx supabase db push
 
 ```
 src/
-  app/(store)/           # landing + storefront routes
-  components/            # layout, store, ui primitives
+  app/(store)/           # landing + catalog + product detail + storefront routes
+  app/(auth)/            # login, register, auth error
+  components/            # layout, store, auth, ui primitives
+  actions/               # server actions (mock coupon validation)
   lib/
     data/                # mock adapter + fixtures
     fees.ts              # fee calculations

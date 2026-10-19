@@ -5,7 +5,7 @@ Global e-commerce for digital gaming goods/services: Next.js 16 (App Router, `sr
 - [PRD-MASTER.md](./PRD-MASTER.md) - source of truth for business rules, backend architecture, and DB schema (section 6).
 - [PRD-FRONTEND.md](./PRD-FRONTEND.md) - source of truth for routes, content, and mock fixtures.
 - [DESIGN.md](./DESIGN.md) - implemented visual system: tokens, type, components, and guardrails.
-- Current state: the landing page (`/`) is implemented in the "Phantom Terminal" system. Catalog, product detail, auth, wallet, payment, orders, and admin are not built yet.
+- Current state: the landing page (`/`), auth screens (`/login`, `/register`, `/auth/error`), the catalog (`/products`), and product detail (`/products/[slug]`) are implemented in the "Phantom Terminal" system. Wallet, payment, orders, and admin are not built yet.
 
 ## Commands
 
@@ -40,10 +40,13 @@ Global e-commerce for digital gaming goods/services: Next.js 16 (App Router, `sr
 ## Frontend & data
 
 - Storefront lives under `src/app/(store)`: `/` is `(store)/page.tsx`; shell is `(store)/layout.tsx` plus root `layout.tsx`.
-- Never import fixtures into components. Query the adapter in `src/lib/data` (`getCategories`, `getFeaturedProducts`, `getProducts`, `getFeeConfig`, `getDemoAccount`).
-- Mock seed lives in `src/lib/data/mock/fixtures.ts` (16 products, 6 categories, fees, demo account). Public queries are `'use cache'` + tagged (`products`, `categories`, `settings`, `account`); revalidate those tags after future mutations.
+- Never import fixtures into components. Query the adapter in `src/lib/data` (`getCategories`, `getFeaturedProducts`, `getProducts`, `getCatalog`, `getFeeConfig`, `getDemoAccount`).
+- Mock seed lives in `src/lib/data/mock/fixtures.ts` (16 products, 6 categories, fees, demo account, `SALES_COUNTS` for the catalog's "Most selling" order). Public queries are `'use cache'` + tagged (`products`, `categories`, `settings`, `account`); revalidate those tags after future mutations.
 - Format money with `formatUsd` (`src/lib/format.ts`) and use tabular nums for amounts.
 - Never signal status by color alone; pair `success` / `warning` / `danger` with a label or icon.
+- Auth screens live under `src/app/(auth)` (`/login`, `/register`, `/auth/error`). They are mock-only: no email is sent and no real session exists; demo roles are stored in `localStorage` at `7phantom:demo-role`. Use `safeNextPath` / `withNext` from `src/lib/auth.ts` for `?next=`; keep auth pages `noindex` and keep links to unbuilt legal routes on `prefetch={false}`.
+- Catalog lives under `src/app/(store)/products` (index) and `[slug]` (detail). The index is URL-driven: `q`, `category`, `minPrice`/`maxPrice`, `sort`, and `page` are parsed by `src/lib/catalog.ts`; `getCatalog` handles search, category/price filtering, query-aware category counts, the sales-based "Most selling" sort, and pagination. Search is a 300ms-debounced client field; category/price filters are server links. Filtered/search URLs are `noindex`; page size is 12.
+- Product detail lives under `src/app/(store)/products/[slug]`, statically generated for active products; inactive/unknown slugs render `(store)/not-found.tsx`. The BuyPanel reads the demo role via `useDemoRole`, validates coupons through `src/actions/coupons.ts`, and creates mock orders only - it does not take payment or mutate the wallet balance.
 
 ## Product invariants (from PRD-MASTER.md)
 

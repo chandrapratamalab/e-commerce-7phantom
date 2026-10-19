@@ -199,7 +199,9 @@
       "Do let one violet field own the page; use tint, border, or type for everything else.",
       "Do label every status with a word as well as a color.",
       "Do keep the two-line hero headline and the 7/5 first viewport on desktop.",
-      "Do use the shard mark and the clipped corner as the only recurring geometric signature."
+      "Do use the shard mark and the clipped corner as the only recurring geometric signature.",
+      "Do label mock controls and values as demo: \"Demo access\", \"Mock only\", demo wallet balance.",
+      "Do keep the fee comparison visible before authentication so guests can read the price model."
     ],
     "donts": [
       "Don't use gradient text; emphasis comes from scale, weight, and solid signal color.",

@@ -58,3 +58,26 @@ export function calcTopupTotal(
 export function walletCheckoutTotal(subtotalUsd: number): number {
   return fromCents(toCents(subtotalUsd));
 }
+
+export interface CouponLike {
+  discountType: "percent" | "fixed";
+  discountValue: number;
+}
+
+/** Coupons reduce the subtotal before the purchase fee is applied. */
+export function applyCoupon(
+  subtotalUsd: number,
+  coupon: CouponLike,
+): { discount: number; total: number } {
+  const subtotal = toCents(subtotalUsd);
+  const rawDiscount =
+    coupon.discountType === "percent"
+      ? Math.round(subtotal * (coupon.discountValue / 100))
+      : toCents(coupon.discountValue);
+  const discount = Math.min(subtotal, Math.max(0, rawDiscount));
+
+  return {
+    discount: fromCents(discount),
+    total: fromCents(subtotal - discount),
+  };
+}

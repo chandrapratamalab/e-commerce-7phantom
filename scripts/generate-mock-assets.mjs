@@ -18,6 +18,7 @@ const products = [
   { slug: "minecraft-java-account", label: "MC", from: "#16a34a", to: "#78350f" },
   { slug: "nintendo-eshop-25", label: "ESHOP", from: "#dc2626", to: "#ca8a04" },
   { slug: "new-world-aeternum", label: "AETERNUM", from: "#475569", to: "#0369a1" },
+  { slug: "harvester-murder-mystery-2", label: "MM2", from: "#059669", to: "#10b981" },
 ];
 
 const categories = [

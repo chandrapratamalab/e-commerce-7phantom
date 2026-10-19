@@ -208,10 +208,11 @@
 
 - **User Story:** As a gamer, I want to find a product by category or search, so that I can buy without browsing everything.
 - **Acceptance Criteria:**
-  - Filter state di URL: `q`, `category`, `sort`, `page`; reload/back tetap konsisten.
+  - Filter state di URL: `q`, `category`, `minPrice`, `maxPrice`, `sort`, `page`; reload/back tetap konsisten.
   - Search debounce 300ms; chip filter aktif dapat dihapus satu per satu.
+  - Category dan price range pills; "All drops" / "Any price" mereset facet masing-masing; baris filter horizontal scroll di mobile.
   - Grid 1/2/3/4 kolom; skeleton saat loading; empty state dengan CTA reset.
-  - Sort: Popular, Price low→high, Price high→low, Newest.
+  - Sort: Most selling (default), Price low→high, Price high→low, Newest.
 - **Edge Cases:** Parameter tidak valid → fallback ke default tanpa crash; hasil 0 → empty state; kategori kosong → pesan khusus; query sangat panjang → truncate input.
 
 **F5 — Product Detail &amp; Buy Panel** · P0
@@ -416,7 +417,7 @@ flowchart TD
 | #   | Route                        | Layout    | Akses  | Rendering                      | Data (mock)                      | Komponen utama                                                         |
 | --- | ---------------------------- | --------- | ------ | ------------------------------ | -------------------------------- | ---------------------------------------------------------------------- |
 | 1   | `/`                          | `(store)` | Public | RSC + `'use cache'`            | Featured, categories, fee config | Hero, FeeComparison, CategoryGrid, FeaturedProducts, TrustStrip        |
-| 2   | `/products`                  | `(store)` | Public | RSC + searchParams             | Products (filter/sort/page)      | SearchInput, CategoryPills, SortSelect, ProductGrid, Pagination        |
+| 2   | `/products`                  | `(store)` | Public | RSC + searchParams             | Products (filter/sort/page/price) | SearchInput, CategoryPills, PricePills, SortSelect, ProductGrid, Pagination |
 | 3   | `/products/[slug]`           | `(store)` | Public | RSC cached + Suspense (wallet) | Product, stock, fees             | ProductGallery, BuyPanel, FeeComparisonPanel, RelatedProducts          |
 | 4   | `/login`                     | `(auth)`  | Public | RSC + client form              | Mock session                     | LoginCard, OAuthButton, RoleSwitcher                                   |
 | 5   | `/auth/error`                | `(auth)`  | Public | Static                         | —                                | AuthErrorCard                                                          |
@@ -717,7 +718,7 @@ flowchart TD
 **Storefront**
 
 - **`/` Landing** — Announcement bar → hero 2 kolom (copy + fee mini-card) → trust strip → kategori → featured (8) → band fee wallet → how it works → FAQ preview → footer. Mobile: hero 1 kolom, CTA full-width, kategori horizontal scroll.
-- **`/products`** — Page header + search + category pills + sort → active chips → result count → grid → pagination. States: skeleton grid, empty (reset CTA), invalid params fallback.
+- **`/products`** — Page header + search + category pills + price range pills + sort → active chips → result count → grid → pagination. States: skeleton grid, empty (reset CTA), invalid params fallback.
 - **`/products/[slug]`** — Breadcrumb → 2 kolom: galeri sticky (kiri) dan info (kanan). Info: kategori, judul, harga, badge stok/delivery, fee panel, buy panel, deskripsi, what-you-get, trust note. Bawah: related products. Mobile: galeri di atas, buy bar sticky bawah.
 - **`/login`** — Split: panel brand (benefit + trust) dan card form. Email → "Check your email". Divider "or". Discord button. Footer terms. Error inline. Role switcher demo di bawah card (mock-only).
 - **`/auth/error`** — Card terpusat: ikon, pesan, tombol "Back to login".
@@ -1237,6 +1238,7 @@ export interface AdminProductFilters {
 | Adapter function                     | Return                 | Future endpoint                    |
 | ------------------------------------ | ---------------------- | ---------------------------------- |
 | `getProducts(filters)`               | `Product[]` + total    | `GET /api/products`                |
+| `getCatalog(filters)`                | `ProductWithCategory[]` + total | `GET /api/products`       |
 | `getProduct(slug)`                   | `Product | null`       | `GET /api/products/[slug]`         |
 | `getWallet(userId)`                  | balance + transactions | `GET /api/wallet`                  |
 | `getOrders(userId, filters)`         | `Order[]`              | `GET /api/orders`                  |

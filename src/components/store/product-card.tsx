@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Clock3, Zap } from "lucide-react";
+import { ArrowUpRight, Clock3, Flame, Zap } from "lucide-react";
 import type { ProductWithCategory } from "@/lib/data/types";
 import { formatUsd } from "@/lib/format";
 import { cn } from "cn";
@@ -9,12 +9,14 @@ interface ProductCardProps {
   product: ProductWithCategory;
   priority?: boolean;
   size?: "large" | "small";
+  bestSeller?: boolean;
 }
 
 export function ProductCard({
   product,
   priority,
   size = "small",
+  bestSeller = false,
 }: ProductCardProps) {
   const isLarge = size === "large";
   const isOutOfStock = product.stockAvailable === 0;
@@ -90,15 +92,24 @@ export function ProductCard({
         <h3
           className={cn(
             "line-clamp-2 font-heading font-medium leading-snug text-foreground",
-            isLarge ? "text-xl" : "text-[15px]",
+            isLarge ? "text-xl" : "text-sm",
             isOutOfStock && "text-foreground/60",
           )}
         >
           {product.name}
         </h3>
         <p className="mt-1 font-sans text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
-          {product.category.name}
+          {product.gameName || product.subCategory?.name
+            ? `${product.gameName || product.subCategory?.name} · ${product.category.name}`
+            : product.category.name}
         </p>
+
+        {bestSeller ? (
+          <span className="mt-2 inline-flex w-fit items-center gap-1 rounded border border-primary/30 bg-primary/[0.07] px-1.5 py-0.5 font-sans text-[11px] uppercase tracking-[0.1em] text-foreground">
+            <Flame aria-hidden className="size-3 text-primary" />
+            Best seller
+          </span>
+        ) : null}
 
         {isLarge ? (
           <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
@@ -110,7 +121,7 @@ export function ProductCard({
           <p
             className={cn(
               "font-mono font-medium tabular-nums text-foreground",
-              isLarge ? "text-lg" : "text-[15px]",
+              isLarge ? "text-lg" : "text-sm",
             )}
           >
             {formatUsd(product.priceUsd)}

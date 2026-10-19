@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Search, Wallet } from "lucide-react";
 import { BrandMark } from "@/components/layout/brand-mark";
 import { Container } from "@/components/layout/container";
+import { HeaderAccount } from "@/components/layout/header-account";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { buttonVariants } from "@/components/ui/button";
 import { NAV_LINKS } from "@/lib/constants";
@@ -23,7 +24,7 @@ export function SiteHeader({ balanceUsd }: SiteHeaderProps) {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="rounded-md px-2.5 py-2 text-[13px] font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground"
+                  className="whitespace-nowrap rounded-md px-2.5 py-2 text-[13px] font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground"
                 >
                   {link.label}
                 </Link>
@@ -65,17 +66,7 @@ export function SiteHeader({ balanceUsd }: SiteHeaderProps) {
             </span>
           </Link>
 
-          <Link
-            href="/login"
-            prefetch={false}
-            className={buttonVariants({
-              variant: "ghost",
-              size: "sm",
-              className: "hidden h-9 rounded-lg px-2.5 text-[13px] sm:inline-flex",
-            })}
-          >
-            Sign in
-          </Link>
+          <HeaderAccount />
 
           <Link
             href="/wallet/topup"
